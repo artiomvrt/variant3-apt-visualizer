@@ -12,6 +12,7 @@ from repository import (
     parse_packages,
     read_packages_index,
 )
+from visualizer import render_graph
 
 
 def print_settings(settings: Settings) -> None:
@@ -79,6 +80,13 @@ def main() -> int:
         order = installation_order(graph, settings.package)
         print("Порядок установки, сначала зависимости:")
         print(" -> ".join(order))
+    try:
+        dot_file = render_graph(graph, settings.image_file)
+    except (OSError, ValueError) as error:
+        print(f"Ошибка визуализации: {error}", file=sys.stderr)
+        return 1
+    print(f"DOT-граф сохранён: {dot_file}")
+    print(f"Изображение сохранено: {settings.image_file}")
     return 0
 
 
