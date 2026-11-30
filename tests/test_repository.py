@@ -3,7 +3,7 @@
 import unittest
 
 from src.repository import dependency_names, direct_dependencies, parse_packages
-from src.dependency_graph import build_bfs
+from src.dependency_graph import build_bfs, installation_order
 
 
 class RepositoryTests(unittest.TestCase):
@@ -39,4 +39,10 @@ class RepositoryTests(unittest.TestCase):
         result = build_bfs("A", lambda package: graph.get(package, []))
 
         self.assertEqual(set(result), {"A", "B", "C"})
+
+    def test_install_order_places_dependencies_first(self) -> None:
+        """Ставит дочерние пакеты раньше корневого пакета."""
+        graph = {"A": ["B"], "B": ["C"], "C": []}
+
+        self.assertEqual(installation_order(graph, "A"), ["C", "B", "A"])
 

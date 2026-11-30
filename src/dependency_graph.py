@@ -55,3 +55,21 @@ def build_bfs(
     visit_queue()
     return graph
 
+
+def installation_order(graph: dict[str, list[str]], start: str) -> list[str]:
+    """Возвращает зависимости перед пакетом, который от них зависит."""
+    visited = set()
+    result = []
+
+    def visit(package: str) -> None:
+        """Добавляет пакет после обхода его зависимостей."""
+        if package in visited:
+            return
+        visited.add(package)
+        for dependency in graph.get(package, []):
+            visit(dependency)
+        result.append(package)
+
+    visit(start)
+    return result
+

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from config import Settings, read_settings
-from dependency_graph import build_bfs, load_test_graph
+from dependency_graph import build_bfs, installation_order, load_test_graph
 from repository import (
     dependencies_for_name,
     direct_dependencies,
@@ -75,6 +75,10 @@ def main() -> int:
     for package, children in graph.items():
         values = ", ".join(children) if children else "нет зависимостей"
         print(f"{package}: {values}")
+    if settings.show_install_order:
+        order = installation_order(graph, settings.package)
+        print("Порядок установки, сначала зависимости:")
+        print(" -> ".join(order))
     return 0
 
 
