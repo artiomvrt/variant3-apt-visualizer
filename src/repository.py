@@ -100,6 +100,18 @@ def dependencies_for(record: dict[str, str]) -> list[str]:
     return dependency_names(fields)
 
 
+def dependencies_for_name(
+    records: list[dict[str, str]],
+    package: str,
+    root_package: str,
+    root_version: str,
+) -> list[str]:
+    """Возвращает зависимости узла, сохраняя заданную версию корня."""
+    version = root_version if package == root_package else ""
+    record = find_package(records, package, version)
+    return dependencies_for(record) if record else []
+
+
 def direct_dependencies(
     records: list[dict[str, str]], package: str, version: str
 ) -> list[str]:

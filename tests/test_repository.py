@@ -3,6 +3,7 @@
 import unittest
 
 from src.repository import dependency_names, direct_dependencies, parse_packages
+from src.dependency_graph import build_bfs
 
 
 class RepositoryTests(unittest.TestCase):
@@ -31,4 +32,11 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(
             dependency_names("liba (>= 1, < 2), libb"), ["liba", "libb"]
         )
+
+    def test_bfs_stops_on_a_cycle(self) -> None:
+        """Обходит каждый узел циклического графа один раз."""
+        graph = {"A": ["B"], "B": ["C"], "C": ["A"]}
+        result = build_bfs("A", lambda package: graph.get(package, []))
+
+        self.assertEqual(set(result), {"A", "B", "C"})
 

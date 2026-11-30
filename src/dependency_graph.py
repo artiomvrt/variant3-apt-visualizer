@@ -1,7 +1,9 @@
 """Чтение простого тестового графа зависимостей."""
 
+from collections import deque
 import re
 from pathlib import Path
+from typing import Callable
 
 
 def load_test_graph(file_path: str) -> dict[str, list[str]]:
@@ -23,5 +25,33 @@ def load_test_graph(file_path: str) -> dict[str, list[str]]:
             raise ValueError(message)
         graph.setdefault(package, []).append(dependency)
         graph.setdefault(dependency, [])
+    return graph
+
+
+def build_bfs(
+    start: str, get_dependencies: Callable[[str], list[str]]
+) -> dict[str, list[str]]:
+    """Строит граф BFS, рекурсивно обрабатывая очередь пакетов."""
+    graph: dict[str, list[str]] = {}
+    visited = set()
+    queue = deque([start])
+
+    def visit_queue() -> None:
+        """Обрабатывает следующий пакет в очереди."""
+        if not queue:
+            return
+        package = queue.popleft()
+        if package in visited:
+            visit_queue()
+            return
+        visited.add(package)
+        dependencies = get_dependencies(package)
+        graph[package] = dependencies
+        for dependency in dependencies:
+            if dependency not in visited:
+                queue.append(dependency)
+        visit_queue()
+
+    visit_queue()
     return graph
 
