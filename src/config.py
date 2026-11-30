@@ -58,7 +58,9 @@ def read_settings(config_path: Path) -> Settings:
         parsed = urlparse(repository)
         valid_scheme = parsed.scheme in ("http", "https")
         if not valid_scheme or not parsed.netloc:
-            message = "URL репозитория должен начинаться с http:// или https://."
+            message = (
+                "URL репозитория должен начинаться с http:// или https://."
+            )
             raise ValueError(message)
 
     image_file = Path(image_name)

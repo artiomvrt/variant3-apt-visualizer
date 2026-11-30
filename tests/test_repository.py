@@ -1,0 +1,34 @@
+"""Проверки разбора индекса пакетов Ubuntu."""
+
+import unittest
+
+from src.repository import dependency_names, direct_dependencies, parse_packages
+
+
+class RepositoryTests(unittest.TestCase):
+    """Проверяет выбор пакета и чтение его прямых зависимостей."""
+
+    def test_parses_package_and_wrapped_dependencies(self) -> None:
+        """Объединяет продолжение поля и разбирает версии зависимостей."""
+        text = (
+            "Package: demo\n"
+            "Version: 1.2\n"
+            "Pre-Depends: base (>= 1),\n"
+            " helper\n"
+            "Depends: liba | libb, libc\n\n"
+            "Package: base\n"
+            "Version: 1\n"
+        )
+        records = parse_packages(text)
+
+        self.assertEqual(
+            direct_dependencies(records, "demo", "1.2"),
+            ["base", "helper", "liba", "libc"],
+        )
+
+    def test_splits_dependency_constraints(self) -> None:
+        """Не принимает запятую внутри ограничения версии за разделитель."""
+        self.assertEqual(
+            dependency_names("liba (>= 1, < 2), libb"), ["liba", "libb"]
+        )
+
