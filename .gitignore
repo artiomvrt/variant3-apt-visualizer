@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+graph.png
+graph.dot
+*.png
+*.dot
+.venv/
+
