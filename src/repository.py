@@ -94,7 +94,7 @@ def find_package(
 
 def dependencies_for(record: dict[str, str]) -> list[str]:
     """Собирает Pre-Depends и Depends для одной записи пакета."""
-    fields = " ".join(
+    fields = ", ".join(
         (record.get("Pre-Depends", ""), record.get("Depends", ""))
     )
     return dependency_names(fields)
