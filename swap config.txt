@@ -1,0 +1,16 @@
+package = bash
+repository = https://archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.gz
+test_mode = false
+version = 5.2.21-2ubuntu4
+image_file = graph.png
+show_install_order = false
+
+
+
+
+
+
+package = A
+repository = testdata/simple_graph.txt
+test_mode = true
+show_install_order = false

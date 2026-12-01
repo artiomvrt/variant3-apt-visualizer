@@ -28,7 +28,7 @@ def read_settings(config_path: Path) -> Settings:
     parser = configparser.ConfigParser()
     try:
         parser.read(config_path, encoding="utf-8")
-        section = parser["visualizer"]
+        section = parser["visualizer"] 
         package = section["package"].strip()
         repository = section["repository"].strip()
         test_mode = section.getboolean("test_mode")
